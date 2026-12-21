@@ -1,272 +1,189 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كارت تعريفي رقمي | NFC</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>Mohamed Hassan | Waves Printing - Carton Manufacturing</title>
   <style>
-    :root {
-      --bg-dark: #090a0f;
-      --card-bg: rgba(18, 20, 28, 0.86);
-      --card-border: rgba(255, 138, 0, 0.28);
-      --accent: #ff8a00;
-      --accent-soft: rgba(255, 138, 0, 0.14);
-      --text-main: #f5f7fa;
-      --text-muted: #a3aab8;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
       min-height: 100vh;
+      background-color: #141414;
+      color: #18181b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       padding: 20px;
-      position: relative;
-      overflow-x: hidden;
     }
-
-    /* خلفية متحركة بتدرجات برتقالية وداكنة */
-    .bg-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(85px);
-      z-index: 0;
-      pointer-events: none;
-      animation: floatOrb 10s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 280px;
-      height: 280px;
-      background: rgba(255, 138, 0, 0.22);
-      top: -60px;
-      right: -60px;
-    }
-
-    .orb-2 {
-      width: 240px;
-      height: 240px;
-      background: rgba(255, 90, 0, 0.16);
-      bottom: -50px;
-      left: -50px;
-      animation-delay: -4s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, 18px) scale(1.12); }
-    }
-
     .card {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      max-width: 420px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 28px 22px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 138, 0, 0.08);
-      text-align: center;
+      max-width: 400px;
+      background-color: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-top: 6px solid #f5b800;
     }
-
+    .header {
+      background-color: #fffdf5;
+      padding: 26px 22px 20px;
+      text-align: center;
+      border-bottom: 1px solid #f1ece0;
+    }
     .logo-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 16px;
-      border-radius: 20px;
-      background: #141720;
-      border: 1px solid rgba(255, 138, 0, 0.35);
+      margin: 0 auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 0 20px rgba(255, 138, 0, 0.15);
     }
-
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
+    .logo-img {
+      max-width: 170px;
+      max-height: 88px;
+      width: auto;
+      height: auto;
       object-fit: contain;
-      padding: 8px;
+      display: block;
     }
-
-    h1 {
-      font-size: 1.45rem;
+    .logo-fallback {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #18181b, #27272a);
+      border: 3px solid #f5b800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #f5b800;
       font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+    .tagline {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #27272a;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .name {
+      font-size: 23px;
+      font-weight: 800;
+      color: #111827;
       margin-bottom: 4px;
-      color: var(--text-main);
     }
-
     .role {
-      font-size: 0.95rem;
-      color: var(--accent);
+      font-size: 13.5px;
       font-weight: 600;
-      margin-bottom: 22px;
+      color: #52525b;
     }
-
     .actions {
+      padding: 20px 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 11px;
     }
-
     .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 700;
+      display: block;
       text-decoration: none;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
       border: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-
-    .btn:active {
-      transform: scale(0.98);
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
     }
-
-    .btn-call {
-      background: linear-gradient(135deg, #ff9d00, #ff6a00);
-      color: #090a0f;
-      box-shadow: 0 8px 20px rgba(255, 122, 0, 0.28);
+    .btn-primary {
+      background-color: #f5b800;
+      color: #111827;
     }
-
-    .btn-call:hover {
-      box-shadow: 0 10px 26px rgba(255, 122, 0, 0.42);
+    .btn-whatsapp {
+      background-color: #16a34a;
+      color: #ffffff;
     }
-
-    .btn-wa {
-      background: rgba(37, 211, 102, 0.14);
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.35);
+    .btn-dark {
+      background-color: #18181b;
+      color: #ffffff;
     }
-
-    .btn-wa:hover {
-      background: rgba(37, 211, 102, 0.22);
+    .btn-light {
+      background-color: #f4f4f5;
+      color: #18181b;
+      border: 1px solid #e4e4e7;
     }
-
-    .btn-vcf {
-      background: var(--accent-soft);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 138, 0, 0.35);
-    }
-
-    .btn-vcf:hover {
-      background: rgba(255, 138, 0, 0.22);
-    }
-
-    .info-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 14px;
-      padding: 12px 14px;
-      text-align: right;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .info-row strong {
-      color: var(--text-main);
-      direction: ltr;
-      unicode-bidi: embed;
+    .footer {
+      background-color: #fafafa;
+      border-top: 1px solid #eeeeee;
+      padding: 12px 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #71717a;
     }
   </style>
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-
-  <main class="card">
-    <!-- ضع ملف الشعار باسم logo.png في نفس مجلد index.html -->
-    <div class="logo-wrap">
-      <img src="logo.png" alt="شعار العلامة التجارية" />
+  <div class="card">
+    <div class="header">
+      <div class="tagline">Waves Printing - Carton Manufacturing</div>
+      <div class="logo-wrap">
+        <img
+          src="logo.png"
+          alt="Waves Printing Logo"
+          class="logo-img"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+        />
+        <div id="logoFallback" class="logo-fallback">WAVES</div>
+      </div>
+      <div class="name">Mohamed Hassan</div>
+      <div class="role">Waves Printing</div>
     </div>
-
-    <h1>أحمد بلال</h1>
-    <p class="role">مصمم جرافيك</p>
 
     <div class="actions">
-      <a class="btn btn-call" href="tel:+201112113000">
-        <span>اتصال مباشر</span>
-        <span dir="ltr">011 121 130 00</span>
-      </a>
-
-      <a class="btn btn-wa" href="https://wa.me/201022760009" target="_blank" rel="noopener noreferrer">
-        <span>تواصل عبر واتساب</span>
-        <span dir="ltr">010 227 600 09</span>
-      </a>
-
-      <button type="button" class="btn btn-vcf" id="saveVcfBtn">
-        <span>حفظ جهة الاتصال (vCard)</span>
-      </button>
+      <button type="button" class="btn btn-primary" onclick="downloadVCard()">Save Contact (vCard)</button>
+      <a class="btn btn-dark" href="tel:+201112113000">Call: 01112113000</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/201022760009" target="_blank" rel="noopener noreferrer">WhatsApp: 01022760009</a>
+      <a class="btn btn-light" href="mailto:waves_adv.269@gmail.com">Send Email</a>
+      <a class="btn btn-light" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener noreferrer">Location on Google Maps</a>
     </div>
 
-    <div class="info-box">
-      <div class="info-row">
-        <span>رقم الهاتف:</span>
-        <strong>+20 11 121 130 00</strong>
-      </div>
-      <div class="info-row">
-        <span>رقم الواتساب:</span>
-        <strong>+20 10 227 600 09</strong>
-      </div>
-    </div>
-  </main>
+    <div class="footer">Digital NFC Business Card</div>
+  </div>
 
   <script>
-    document.getElementById('saveVcfBtn').addEventListener('click', function () {
+    function downloadVCard() {
       const vcard = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:بلال;أحمد;;;',
-        'FN:أحمد بلال',
-        'TITLE:مصمم جرافيك',
-        'TEL;TYPE=CELL,VOICE:+201112113000',
-        'TEL;TYPE=CELL,WHATSAPP:+201022760009',
-        'END:VCARD'
-      ].join('\r\n');
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Hassan;Mohamed;;;",
+        "FN:Mohamed Hassan",
+        "ORG:Waves Printing",
+        "TEL;TYPE=CELL,VOICE:+201112113000",
+        "TEL;TYPE=CELL,WHATSAPP:+201022760009",
+        "EMAIL;TYPE=PREF,INTERNET:waves_adv.269@gmail.com",
+        "URL:https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8",
+        "END:VCARD"
+      ].join("\n");
 
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Ahmed_Belal.vcf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Mohamed_Hassan.vcf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       URL.revokeObjectURL(url);
-    });
+    }
   </script>
 </body>
 </html>
